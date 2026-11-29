@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.2.3] - 2026-11-29
+
+### Security
+- Added Electron Builder's `minimatch` 11.0.1 override and pinned ExcelJS's transitive `uuid` dependency to 11.1.1; preserved the existing `keyv` and `cacheable-request` pins.
+
+### Changed
+- Updated `docx` from 9.15.1 to 9.16.2, React Router from 7.18.5 to 7.18.7, and refreshed compatible ESLint/typescript-eslint patches.
+- Rebuild and refresh the vendored Windows SQLite binding for Electron before packaging; embed the application icon in the executable.
+
+### Documentation
+- Updated the README release version and native-build runtime notes.
+
+### Validation
+- `npm audit` reports zero vulnerabilities; all 200 tests, ESLint, and the production build pass.
+
 ## [1.2.2] - 2026-11-02
 ### Security
 - Electron 43.4.0 -> 43.8.6 (patch release on the same major; fixes advisories against 43.4.0).

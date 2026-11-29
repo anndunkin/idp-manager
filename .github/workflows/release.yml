@@ -52,8 +52,18 @@ jobs:
       # binary compiled fresh against Electron 43 rather than a stale vendored
       # or host-Node build (better-sqlite3's official prebuilds only cover up
       # to ABI 146 / Electron 42).
-      - name: Rebuild better-sqlite3 for Electron
-        run: npx electron-rebuild -f -w better-sqlite3
+      - name: Rebuild better-sqlite3 for Electron and refresh vendored binding
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npx electron-rebuild -f -w better-sqlite3
+          if ($LASTEXITCODE -ne 0) { throw "electron-rebuild failed with exit code $LASTEXITCODE" }
+          New-Item -ItemType Directory -Force prebuilt-win32-x64 | Out-Null
+          Copy-Item node_modules/better-sqlite3/build/Release/better_sqlite3.node prebuilt-win32-x64/better_sqlite3.node -Force
+          $rebuilt = (Get-FileHash node_modules/better-sqlite3/build/Release/better_sqlite3.node -Algorithm SHA256).Hash
+          $vendored = (Get-FileHash prebuilt-win32-x64/better_sqlite3.node -Algorithm SHA256).Hash
+          if ($rebuilt -ne $vendored) { throw 'Electron-built and vendored SQLite bindings differ' }
+          Write-Host "Refreshed Windows/Electron binding; SHA-256 $rebuilt"
 
       # ── 8. Package with electron-builder (zip + nsis) ────────────────────────
       - name: Package Windows installers
@@ -61,6 +71,35 @@ jobs:
         env:
           # Disable code signing — artifacts are signed separately.
           CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Verify packaged SQLite binding and executable icon
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rebuiltPath = 'node_modules/better-sqlite3/build/Release/better_sqlite3.node'
+          $vendoredPath = 'prebuilt-win32-x64/better_sqlite3.node'
+          $packagedPath = 'dist-installer/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node'
+          $rebuiltHash = (Get-FileHash $rebuiltPath -Algorithm SHA256).Hash
+          $vendoredHash = (Get-FileHash $vendoredPath -Algorithm SHA256).Hash
+          $packagedHash = (Get-FileHash $packagedPath -Algorithm SHA256).Hash
+          if (($rebuiltHash -ne $vendoredHash) -or ($rebuiltHash -ne $packagedHash)) {
+            throw 'Rebuilt, vendored and packaged SQLite bindings must match'
+          }
+          Write-Host "PASS: rebuilt, vendored and packaged SQLite bindings match ($rebuiltHash)"
+
+          Add-Type -AssemblyName System.Drawing
+          function Get-IconHash([string]$path) {
+            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path $path).Path)
+            if (-not $icon) { throw "Unable to extract executable icon from $path" }
+            $stream = New-Object System.IO.MemoryStream
+            $icon.ToBitmap().Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+            $sha = [System.Security.Cryptography.SHA256]::Create()
+            [Convert]::ToHexString($sha.ComputeHash($stream.ToArray()))
+          }
+          $stockIcon = Get-IconHash 'node_modules/electron/dist/electron.exe'
+          $appIcon = Get-IconHash 'dist-installer/win-unpacked/IDP Manager.exe'
+          if ($stockIcon -eq $appIcon) { throw 'Packaged app still has the stock Electron executable icon' }
+          Write-Host "PASS: packaged executable embeds a non-default application icon ($appIcon)"
 
       # ── 9. Extract version from tag (strips leading 'v') ─────────────────────
       - name: Extract version
