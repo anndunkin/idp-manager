@@ -88,18 +88,33 @@ jobs:
           Write-Host "PASS: rebuilt, vendored and packaged SQLite bindings match ($rebuiltHash)"
 
           Add-Type -AssemblyName System.Drawing
-          function Get-IconHash([string]$path) {
-            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path $path).Path)
-            if (-not $icon) { throw "Unable to extract executable icon from $path" }
+          function Get-RenderedIconHash([System.Drawing.Icon]$icon) {
+            $bitmap = New-Object System.Drawing.Bitmap(32, 32)
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
             $stream = New-Object System.IO.MemoryStream
-            $icon.ToBitmap().Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
             $sha = [System.Security.Cryptography.SHA256]::Create()
-            [Convert]::ToHexString($sha.ComputeHash($stream.ToArray()))
+            try {
+              $graphics.DrawIcon($icon, [System.Drawing.Rectangle]::new(0, 0, 32, 32))
+              $bitmap.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+              [Convert]::ToHexString($sha.ComputeHash($stream.ToArray()))
+            } finally {
+              $sha.Dispose()
+              $stream.Dispose()
+              $graphics.Dispose()
+              $bitmap.Dispose()
+            }
           }
-          $stockIcon = Get-IconHash 'node_modules/electron/dist/electron.exe'
-          $appIcon = Get-IconHash 'dist-installer/win-unpacked/IDP Manager.exe'
-          if ($stockIcon -eq $appIcon) { throw 'Packaged app still has the stock Electron executable icon' }
-          Write-Host "PASS: packaged executable embeds a non-default application icon ($appIcon)"
+          $sourceIconFile = (Resolve-Path 'assets/icon.ico').Path
+          $appExeFile = (Resolve-Path 'dist-installer/win-unpacked/IDP Manager.exe').Path
+          $sourceIcon = [System.Drawing.Icon]::new($sourceIconFile, 32, 32)
+          $appIcon = [System.Drawing.Icon]::ExtractAssociatedIcon($appExeFile)
+          if (-not $appIcon) { throw "Unable to extract executable icon from $appExeFile" }
+          $sourceHash = Get-RenderedIconHash $sourceIcon
+          $appHash = Get-RenderedIconHash $appIcon
+          $sourceIcon.Dispose()
+          $appIcon.Dispose()
+          if ($sourceHash -ne $appHash) { throw "Packaged app icon does not match assets/icon.ico (source: $sourceHash, app: $appHash)" }
+          Write-Host "PASS: packaged executable icon matches assets/icon.ico ($appHash)"
 
       # ── 9. Extract version from tag (strips leading 'v') ─────────────────────
       - name: Extract version
