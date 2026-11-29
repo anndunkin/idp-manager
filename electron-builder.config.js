@@ -20,6 +20,8 @@ module.exports = {
   ],
   // Rebuild better-sqlite3 against the target Electron ABI while packaging.
   npmRebuild: true,
+  // The release workflow refreshes this Windows/Electron binding before packing.
+  afterPack: "./scripts/afterPack.js",
   win: {
     target: [
       { target: "zip", arch: ["x64"] },
@@ -28,7 +30,7 @@ module.exports = {
     icon: "assets/icon.ico",
     requestedExecutionLevel: "asInvoker",
     forceCodeSigning: false,
-    signAndEditExecutable: false
+    signAndEditExecutable: true
   },
   nsis: {
     oneClick: false,
@@ -39,6 +41,9 @@ module.exports = {
     createStartMenuShortcut: true,
     shortcutName: "IDP Manager",
     deleteAppDataOnUninstall: false,
+    installerIcon: "assets/icon.ico",
+    uninstallerIcon: "assets/icon.ico",
+    installerHeaderIcon: "assets/icon.ico",
     include: "scripts/installer.nsh"
   },
   mac: {
