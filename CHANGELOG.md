@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-11-30
+
+### Maintenance
+- Bumped the release version for a fresh Windows installer; no application behavior or runtime dependency changes.
+
+### Validation
+- Hardened the Windows installer repair test to wait for application shutdown and retry executable removal.
+- Updated the lifecycle smoke test to follow the configured NSIS install directory beside the installer.
+
 ## [1.2.3] - 2026-11-29
 
 ### Security
@@ -16,8 +25,6 @@
 
 ### Validation
 - `npm audit` reports zero vulnerabilities; all 200 tests, ESLint, and the production build pass.
-- The Windows installer repair test waits for process shutdown and retries executable removal.
-- The installer lifecycle smoke test follows the configured NSIS install directory beside the installer.
 
 ## [1.2.2] - 2026-11-02
 ### Security
