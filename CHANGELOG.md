@@ -16,6 +16,7 @@
 
 ### Validation
 - `npm audit` reports zero vulnerabilities; all 200 tests, ESLint, and the production build pass.
+- The Windows installer repair test waits for process shutdown and retries executable removal.
 
 ## [1.2.2] - 2026-11-02
 ### Security
