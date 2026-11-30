@@ -16,6 +16,8 @@
 
 ### Validation
 - `npm audit` reports zero vulnerabilities; all 200 tests, ESLint, and the production build pass.
+- The Windows installer repair test waits for process shutdown and retries executable removal.
+- The installer lifecycle smoke test follows the configured NSIS install directory beside the installer.
 
 ## [1.2.2] - 2026-11-02
 ### Security
