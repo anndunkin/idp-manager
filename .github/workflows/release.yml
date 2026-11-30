@@ -123,8 +123,10 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $installer = Get-ChildItem 'dist-installer' -Filter '*Setup*.exe' | Select-Object -First 1
           if (-not $installer) { throw 'Windows setup installer was not produced' }
-          $installDir = Join-Path $env:RUNNER_TEMP 'IDPManagerSmoke'
-          $install = Start-Process -FilePath $installer.FullName -ArgumentList @('/S', "/D=$installDir") -Wait -PassThru
+          # scripts/installer.nsh fixes $INSTDIR to an IDP Manager subfolder
+          # beside the installer, so test that configured destination directly.
+          $installDir = Join-Path $installer.Directory.FullName 'IDP Manager'
+          $install = Start-Process -FilePath $installer.FullName -ArgumentList @('/S') -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "Silent install failed with exit code $($install.ExitCode)" }
           $appExe = Get-ChildItem $installDir -Filter '*.exe' -File | Where-Object { $_.Name -notlike 'Uninstall*' } | Select-Object -First 1
           if (-not $appExe) { throw 'Installed application executable was not found' }
@@ -150,7 +152,7 @@ jobs:
             }
           }
           if (-not $removed) { throw 'Could not remove application executable after app exit' }
-          $repair = Start-Process -FilePath $installer.FullName -ArgumentList @('/S', "/D=$installDir") -Wait -PassThru
+          $repair = Start-Process -FilePath $installer.FullName -ArgumentList @('/S') -Wait -PassThru
           if ($repair.ExitCode -ne 0) { throw "Installer repair failed with exit code $($repair.ExitCode)" }
           if (-not (Test-Path $appExe.FullName)) { throw 'Installer repair did not restore the application executable' }
           $uninstaller = Get-ChildItem $installDir -Filter 'Uninstall*.exe' -File | Select-Object -First 1
