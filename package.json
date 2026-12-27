@@ -12,7 +12,7 @@
     "lint": "eslint src electron"
   },
   "dependencies": {
-    "better-sqlite3": "12.11.1",
+    "better-sqlite3": "^13.2.0",
     "docx": "^9.15.1",
     "exceljs": "^4.4.0",
     "jspdf": "^4.2.1",
@@ -36,7 +36,7 @@
     "@vitejs/plugin-react": "^6.2.1",
     "autoprefixer": "^10.6.2",
     "concurrently": "^10.0.6",
-    "electron": "^44.13.3",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",

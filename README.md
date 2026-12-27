@@ -91,11 +91,11 @@ npm run build       # Production build
 
 | Layer | Technology |
 |---|---|
-| Shell | Electron 44.13.3 |
+| Shell | Electron 45.8.2 |
 | UI | React 19.3.1 + TypeScript 5.9.3 |
 | Bundler | Vite 8.3.5 |
 | Styles | Tailwind CSS 4.3.4 |
-| Database | better-sqlite3 12.11.1 (SQLite) |
+| Database | better-sqlite3 13.2.0 (SQLite) |
 | Excel | ExcelJS 4 |
 | Tests | Vitest 4.1.12 + @testing-library/react 16.3.3 |
 
@@ -103,9 +103,9 @@ npm run build       # Production build
 
 ## Dependency modernization (v1.2.1)
 
-The v1.2.1 release upgraded the desktop shell to **Electron 43.4.0** and modernized the application stack: React 19, React Router 7, Vite 8, Vitest 4, Tailwind CSS 4, ESLint 10 flat configuration, and current export/testing tooling. Windows releases rebuild `better-sqlite3` for Electron's target ABI during packaging.
+The v1.2.1 release upgraded the desktop shell to **Electron 43.4.0** and modernized the application stack: React 19, React Router 7, Vite 8, Vitest 4, Tailwind CSS 4, ESLint 10 flat configuration, and current export/testing tooling.
 
-The Windows release workflow uses Node.js 22 and rebuilds `better-sqlite3` for Electron 44 (since v1.2.5). The dependency remains at the validated 12.11.1 release, which does not compile against Electron 45; moving past Electron 44 requires the 13.x major upgrade first. `jsdom` remains at 29.1.1; moving to its newer major is separate work.
+Since v1.2.5 the app runs on Electron 45 and `better-sqlite3` 13, which ships one binary that works across Node.js and Electron versions, so releases no longer rebuild it. Node.js 22 or later is required. `jsdom` remains at 29.1.1; moving to its newer major is separate work.
 
 ---
 

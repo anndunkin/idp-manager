@@ -8,21 +8,23 @@ module.exports = {
     "node_modules/**/*",
     "!node_modules/*/{CHANGELOG.md,README.md,readme.md}",
     "!node_modules/*/{test,__tests__,tests,example,examples}",
-    "!node_modules/.bin"
+    "!node_modules/.bin",
+    // Never ship a local build: better-sqlite3 prefers build/Release over the
+    // published binaries in prebuilds/ when both exist.
+    "!node_modules/better-sqlite3/{build,deps,src}"
   ],
   extraResources: [
     { from: 'scripts/generateFormTemplate.js', to: 'scripts/generateFormTemplate.js' }
   ],
   asar: true,
   asarUnpack: [
-    "node_modules/better-sqlite3/build/Release/*.node",
+    "node_modules/better-sqlite3/prebuilds/*.node",
     "electron/dist/preload.js"
   ],
-  // Rebuild better-sqlite3 against the target Electron ABI while packaging.
-  npmRebuild: true,
-  // The release workflow refreshes this Windows/Electron binding before packing.
-  afterPack: "./scripts/afterPack.js",
+  npmRebuild: false,
   win: {
+    // Named explicitly because ${platform} means the build host, not the target.
+    files: ["!node_modules/better-sqlite3/prebuilds/!(win32-x64.node)"],
     target: [
       { target: "zip", arch: ["x64"] },
       { target: "nsis", arch: ["x64"] }
