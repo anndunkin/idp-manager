@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- The Windows workflow downloads Electron before running tests, so a slow download no longer fails a test.
+
 ## [1.2.5] - 2026-12-27
 
 ### Security
