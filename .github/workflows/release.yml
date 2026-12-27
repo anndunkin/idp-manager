@@ -24,7 +24,7 @@ jobs:
 
       # ── 2. Set up Node.js ────────────────────────────────────────────────────
       - name: Set up Node.js 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -48,9 +48,9 @@ jobs:
         run: npm run build
 
       # ── 7. Rebuild better-sqlite3 for Electron's target ABI ──────────────────
-      # Electron 43 uses ABI 148, different from the host Node ABI (127) used
+      # Electron 44 uses ABI 149, different from the host Node ABI (127) used
       # above for tests. Rebuild now, after tests, so the packaged app gets a
-      # binary compiled fresh against Electron 43 rather than a stale vendored
+      # binary compiled fresh against Electron 44 rather than a stale vendored
       # or host-Node build (better-sqlite3's official prebuilds only cover up
       # to ABI 146 / Electron 42).
       - name: Rebuild better-sqlite3 for Electron and refresh vendored binding
@@ -198,7 +198,7 @@ jobs:
       # ── 12. Create GitHub Release and upload assets ───────────────────────────
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           name: "IDP Manager v${{ steps.version.outputs.VERSION }}"
           tag_name: ${{ github.ref_name }}

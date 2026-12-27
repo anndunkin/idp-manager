@@ -5,7 +5,7 @@ A desktop application for creating and tracking **Individual Development Plans**
 [![Latest Release](https://img.shields.io/github/v/release/anndunkin/idp-manager?label=Download&logo=windows&style=for-the-badge)](https://github.com/anndunkin/idp-manager/releases/latest)
 [![Tests](https://img.shields.io/badge/tests-200%20passing-brightgreen?style=for-the-badge)](https://github.com/anndunkin/idp-manager/actions)
 
-**Version:** 1.2.4 | **Platform:** Windows 10/11 x64 | **Stack:** Electron · React · TypeScript · SQLite
+**Version:** 1.2.5 | **Platform:** Windows 10/11 x64 | **Stack:** Electron · React · TypeScript · SQLite
 
 ---
 
@@ -91,7 +91,7 @@ npm run build       # Production build
 
 | Layer | Technology |
 |---|---|
-| Shell | Electron 43.8.6 |
+| Shell | Electron 44.13.3 |
 | UI | React 19.3.1 + TypeScript 5.9.3 |
 | Bundler | Vite 8.3.5 |
 | Styles | Tailwind CSS 4.3.4 |
@@ -105,7 +105,7 @@ npm run build       # Production build
 
 The v1.2.1 release upgraded the desktop shell to **Electron 43.4.0** and modernized the application stack: React 19, React Router 7, Vite 8, Vitest 4, Tailwind CSS 4, ESLint 10 flat configuration, and current export/testing tooling. Windows releases rebuild `better-sqlite3` for Electron's target ABI during packaging.
 
-The Windows release workflow uses Node.js 22 and rebuilds `better-sqlite3` for Electron 43. The dependency remains at the validated 12.11.1 release; a 13.x major upgrade was not included. `jsdom` remains at 29.1.1; moving to its newer major is separate work.
+The Windows release workflow uses Node.js 22 and rebuilds `better-sqlite3` for Electron 44 (since v1.2.5). The dependency remains at the validated 12.11.1 release, which does not compile against Electron 45; moving past Electron 44 requires the 13.x major upgrade first. `jsdom` remains at 29.1.1; moving to its newer major is separate work.
 
 ---
 

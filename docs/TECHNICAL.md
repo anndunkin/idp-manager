@@ -60,7 +60,7 @@ Paul Selby's IDP Tool is a desktop application built with Electron, using a **th
 
 | Layer | Technology | Version |
 |---|---|---|
-| Shell | Electron | 43.4.0 |
+| Shell | Electron | 44.13.3 |
 | UI Framework | React | 19.2.8 |
 | Language | TypeScript | 5.9.3 |
 | Bundler | Vite | 8.2.1 |
@@ -75,7 +75,7 @@ Paul Selby's IDP Tool is a desktop application built with Electron, using a **th
 | Code Signing | osslsigncode | 2.9 |
 
 **Native module compatibility**
-Electron 43.4.0 uses ABI 148 (`electron-v148`). The release workflow rebuilds `better-sqlite3` v12.11.1 for Electron before packaging, so the shipped binary always matches the target Electron ABI.
+Electron 44.13.3 uses ABI 149 (`electron-v149`). The release workflow rebuilds `better-sqlite3` v12.11.1 for Electron before packaging, so the shipped binary always matches the target Electron ABI.
 
 ---
 
@@ -574,7 +574,7 @@ osslsigncode sign \
 
 ### Native module rebuilds
 
-`better-sqlite3` requires a native `.node` binary compiled for the exact Electron ABI. The Windows release workflow runs `electron-rebuild` for Electron 43 / electron-v148 before packaging, and `electron-builder` keeps `npmRebuild: true` as an additional target-ABI safeguard. The legacy prebuilt binary is retained only as repository history and is excluded from release artifacts.
+`better-sqlite3` requires a native `.node` binary compiled for the exact Electron ABI. The Windows release workflow runs `electron-rebuild` for Electron 44 / electron-v149 before packaging, and `electron-builder` keeps `npmRebuild: true` as an additional target-ABI safeguard. The legacy prebuilt binary is retained only as repository history and is excluded from release artifacts.
 
 ---
 

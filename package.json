@@ -1,6 +1,6 @@
 {
   "name": "idp-manager",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Individual Development Plan Manager for Healthcare",
   "main": "electron/dist/main.js",
   "scripts": {
@@ -36,7 +36,7 @@
     "@vitejs/plugin-react": "^6.2.1",
     "autoprefixer": "^10.6.2",
     "concurrently": "^10.0.6",
-    "electron": "^43.8.6",
+    "electron": "^44.13.3",
     "electron-builder": "^26.18.0",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
@@ -45,7 +45,7 @@
     "tailwindcss": "^4.3.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5",
+    "vite": "^8.3.7",
     "vitest": "^4.1.12",
     "wait-on": "^9.5.1"
   },
@@ -53,8 +53,16 @@
   "overrides": {
     "keyv": "4.5.4",
     "cacheable-request": "7.0.4",
-    "minimatch": "11.0.1",
-    "uuid": "11.1.1"
+    "minimatch": "11.0.13",
+    "uuid": "11.1.1",
+    "tar": "8.1.8",
+    "cross-spawn": "7.1.2",
+    "dompurify": "3.5.1",
+    "unzipper": "0.12.5",
+    "axios": "1.22.0",
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    }
   },
   "_securityNote": "SECURITY: keyv and cacheable-request are pinned via `overrides` above due to the August 2026 Keyv/Cacheable npm supply chain attack (compromised keyv@6.0.0, cacheable-request@13.0.20 and 400+ other packages; see https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack). Do not remove these overrides or let `npm update`/a dependency bump move them past 4.5.4 / 7.0.4 without first checking npm advisories to confirm the ecosystem has fully recovered and newer versions are verified clean."
 }
