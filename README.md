@@ -87,14 +87,16 @@ npx vitest run      # Run test suite (200 tests)
 npm run build       # Production build
 ```
 
+The Windows build on GitHub also runs `scripts/upgrade-test.mjs`. It installs the previous release, saves test records in it, then checks that upgrading, repairing and uninstalling all keep them. It runs only on GitHub's Windows machines because it installs and removes the app.
+
 ### Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Shell | Electron 45.8.3 |
 | UI | React 19.3.1 + TypeScript 5.9.3 |
-| Bundler | Vite 8.3.5 |
-| Styles | Tailwind CSS 4.3.4 |
+| Bundler | Vite 8.4.6 |
+| Styles | Tailwind CSS 4.3.5 |
 | Database | better-sqlite3 13.2.0 (SQLite) |
 | Excel | ExcelJS 4 |
 | Tests | Vitest 4.1.12 + @testing-library/react 16.3.3 |

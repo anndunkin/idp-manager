@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### CI
+- The Windows build now installs the previous release, saves test records in it, upgrades, and checks that the records are unchanged. It repeats the check after a repair and after an uninstall.
+- Updated build and test tools: `@tailwindcss/postcss` 4.3.5, `@testing-library/user-event` 14.6.15, `@types/node` 26.6.12, `@types/react` 19.3.4, `@vitejs/plugin-react` 6.4.0, `autoprefixer` 10.7.1, `concurrently` 10.1.0, `eslint` 10.17.0, `globals` 17.15.1, `tailwindcss` 4.3.5 and `typescript-eslint` 8.79.0.
+
 ## [1.2.6] - 2027-01-01
 
 ### Security
