@@ -60,7 +60,7 @@ Paul Selby's IDP Tool is a desktop application built with Electron, using a **th
 
 | Layer | Technology | Version |
 |---|---|---|
-| Shell | Electron | 45.8.2 |
+| Shell | Electron | 45.8.3 |
 | UI Framework | React | 19.2.8 |
 | Language | TypeScript | 5.9.3 |
 | Bundler | Vite | 8.2.1 |

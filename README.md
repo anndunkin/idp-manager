@@ -5,7 +5,7 @@ A desktop application for creating and tracking **Individual Development Plans**
 [![Latest Release](https://img.shields.io/github/v/release/anndunkin/idp-manager?label=Download&logo=windows&style=for-the-badge)](https://github.com/anndunkin/idp-manager/releases/latest)
 [![Tests](https://img.shields.io/badge/tests-200%20passing-brightgreen?style=for-the-badge)](https://github.com/anndunkin/idp-manager/actions)
 
-**Version:** 1.2.5 | **Platform:** Windows 10/11 x64 | **Stack:** Electron · React · TypeScript · SQLite
+**Version:** 1.2.6 | **Platform:** Windows 10/11 x64 | **Stack:** Electron · React · TypeScript · SQLite
 
 ---
 
@@ -91,7 +91,7 @@ npm run build       # Production build
 
 | Layer | Technology |
 |---|---|
-| Shell | Electron 45.8.2 |
+| Shell | Electron 45.8.3 |
 | UI | React 19.3.1 + TypeScript 5.9.3 |
 | Bundler | Vite 8.3.5 |
 | Styles | Tailwind CSS 4.3.4 |

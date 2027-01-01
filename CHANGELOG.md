@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.2.6] - 2027-01-01
+
+### Security
+- Updated Electron from 45.8.2 to 45.8.3.
+- Patched packages used by the Excel library and the build tools: `minimatch` 11.0.31, `tar` 8.2.3 and `js-yaml` 4.3.3.
+- The npm audit reports no known vulnerabilities.
+
 ### Changed
 - The Windows workflow downloads Electron before running tests, so a slow download no longer fails a test.
 
