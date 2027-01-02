@@ -94,12 +94,12 @@ The Windows build on GitHub also runs `scripts/upgrade-test.mjs`. It installs th
 | Layer | Technology |
 |---|---|
 | Shell | Electron 45.8.3 |
-| UI | React 19.3.1 + TypeScript 5.9.3 |
+| UI | React 19.3.1 + TypeScript 6.0.3 |
 | Bundler | Vite 8.4.6 |
 | Styles | Tailwind CSS 4.3.5 |
 | Database | better-sqlite3 13.2.0 (SQLite) |
 | Excel | ExcelJS 4 |
-| Tests | Vitest 4.1.12 + @testing-library/react 16.3.3 |
+| Tests | Vitest 5.1.2 + @testing-library/react 16.3.3 |
 
 ---
 
@@ -107,7 +107,7 @@ The Windows build on GitHub also runs `scripts/upgrade-test.mjs`. It installs th
 
 The v1.2.1 release upgraded the desktop shell to **Electron 43.4.0** and modernized the application stack: React 19, React Router 7, Vite 8, Vitest 4, Tailwind CSS 4, ESLint 10 flat configuration, and current export/testing tooling.
 
-Since v1.2.5 the app runs on Electron 45 and `better-sqlite3` 13, which ships one binary that works across Node.js and Electron versions, so releases no longer rebuild it. Node.js 22 or later is required. `jsdom` remains at 29.1.1; moving to its newer major is separate work.
+Since v1.2.5 the app runs on Electron 45 and `better-sqlite3` 13, which ships one binary that works across Node.js and Electron versions, so releases no longer rebuild it. Node.js 22 or later is required. Tests run on Vitest 5 and `jsdom` 31, which needs Node.js 22.22.2 or later.
 
 ---
 
